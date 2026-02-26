@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST" action="/analyze">
+
+        <div class="form-group">
+            <label>Enlem*:</label>
+            <input type="number" step="any" name="lat" 
+                   value="{% if session.coordinates %}{{ session.coordinates.lat }}{% endif %}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Boylam*:</label>
+            <input type="number" step="any" name="lng" 
+                   value="{% if session.coordinates %}{{ session.coordinates.lng }}{% endif %}" required>
+                <a class="map-btn" href="/map">
+                    Haritadan Seç
+                </a>
+        </div>
+        
+        <div class="form-group">
+            <label>Panel Uzunluğu (Hipotenüs)*:</label>
+            <input type="number" step="any" name="panel_hyp" required>
+        </div>
+
+        <div class="form-group">
+            <label>Panel Açısı (Derece)*:</label>
+            <input type="number" step="any" name="panel_slope" required>
+        </div>
+
+        <div class="form-group">
+            <label>Kot Farkı (Metre)*:</label>
+            <input type="number" step="any" name="elevation_diff" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tarih*:</label>
+            <input type="date" step="any" name="date" required>
+        </div>
+
+        <button type="submit" class="analyze-btn">Analiz Et</button>
+    </form>
+</div>
+{% endblock %}

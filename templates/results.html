@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>Analiz Sonuçları</title>
+{% endblock head %}
+
+{% block content %}
+<div class="results-container">
+    <h2>Analiz Sonuçları</h2>
+    
+    <div class="results-section">
+        <h3>Hesaplanan Değerler</h3>
+        <ul>
+            <li>Enlem: {{"%.2f"|format(lat)}}°</li>
+            <li>Boylam: {{"%.2f"|format(lng)}}°</li>
+            <li>Panel Uzunluğu (Hipotenüs): {{ "%.2f"|format(panel_hyp) }}</li>
+            <li>Panel Yüksekliği: {{ "%.2f"|format(panel_height) }} m</li>
+            <li>Panel Taban Uzunluğu: {{ "%.2f"|format(panel_insole_length) }} m</li>
+            <li>Panel Açısı: {{ "%.2f"|format(panel_slope) }}°</li>
+            <li>Kot Farkı: {{ "%.2f"|format(elevation_diff) }}</li>
+            <li>Gölge Mesafesi: {{ "%.2f"|format(shadow_length) }} m</li>
+            <li>Tarih: {{ date.strftime('%d-%m-%Y') }}</li>
+        </ul>
+    </div>
+
+    <div class="plot-section">
+        {{ plot_html|safe }}
+    </div>
+
+    <a href="/" class="return-btn">Yeni Analiz</a>
+</div>
+{% endblock %}
